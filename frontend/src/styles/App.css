@@ -1,0 +1,516 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.App {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Search Form */
+.search-form {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.search-form h1 {
+  color: #1f2937;
+  margin-bottom: 10px;
+  font-size: 2.5rem;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.username-input {
+  flex: 1;
+  padding: 15px 20px;
+  font-size: 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.username-input:focus {
+  border-color: #667eea;
+}
+
+.analyze-button {
+  padding: 15px 30px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.analyze-button:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.analyze-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Loading */
+.loading-message {
+  margin-top: 30px;
+  color: #667eea;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 20px auto;
+  border: 4px solid #e5e7eb;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard */
+.dashboard {
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-header {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header h2 {
+  color: #1f2937;
+  margin-bottom: 5px;
+}
+
+.analyzed-date {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Score Card */
+.score-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.overall-score {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.score-circle {
+  width: 200px;
+  height: 200px;
+  border: 12px solid;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.score-value {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.score-max {
+  font-size: 1.5rem;
+  color: #6b7280;
+}
+
+.recommendation {
+  display: inline-block;
+  padding: 10px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.recommendation-strong {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.recommendation-consider {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.recommendation-not {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Component Scores */
+.component-scores {
+  margin-bottom: 30px;
+}
+
+.component-scores h3 {
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.score-item {
+  margin-bottom: 15px;
+}
+
+.score-label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #374151;
+}
+
+.score-bar-container {
+  position: relative;
+  background: #e5e7eb;
+  height: 30px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.score-bar {
+  height: 100%;
+  border-radius: 15px;
+  transition: width 1s ease-out;
+}
+
+.score-text {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Profile Stats */
+.profile-stats {
+  margin-bottom: 30px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.stat-label {
+  display: block;
+  color: #6b7280;
+  margin-top: 5px;
+}
+
+/* Strengths & Weaknesses */
+.strengths-weaknesses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .strengths-weaknesses {
+    grid-template-columns: 1fr;
+  }
+}
+
+.strengths, .weaknesses {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.strengths {
+  background: #d1fae5;
+}
+
+.weaknesses {
+  background: #fee2e2;
+}
+
+.strengths h3 {
+  color: #065f46;
+  margin-bottom: 15px;
+}
+
+.weaknesses h3 {
+  color: #991b1b;
+  margin-bottom: 15px;
+}
+
+.strengths ul, .weaknesses ul {
+  list-style: none;
+}
+
+.strengths li, .weaknesses li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.strengths li:last-child, .weaknesses li:last-child {
+  border-bottom: none;
+}
+
+/* Ensure text is always visible */
+.strengths li, .weaknesses li {
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+
+.strengths p, .weaknesses p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Charts Section */
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.commit-timeline, .skills-chart {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.commit-timeline h3, .skills-chart h3 {
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.skill-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  background: #f3f4f6;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.skill-name {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.skill-level {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.level-advanced {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.level-intermediate {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.level-beginner {
+  background: #ddd6fe;
+  color: #5b21b6;
+}
+
+/* Repository Table */
+.repository-table {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.repository-table h3 {
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f3f4f6;
+}
+
+th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #1f2937;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+.repo-name {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.quality-score-cell {
+  display: flex;
+  align-items: center;
+}
+
+.quality-score-cell .score {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.quality-score-cell .high {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.quality-score-cell .medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.quality-score-cell .low {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.type-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.type-badge.original {
+  background: #ddd6fe;
+  color: #5b21b6;
+}
+
+.type-badge.fork {
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .search-form h1 {
+    font-size: 1.8rem;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .score-circle {
+    width: 150px;
+    height: 150px;
+  }
+
+  .score-value {
+    font-size: 3rem;
+  }
+}

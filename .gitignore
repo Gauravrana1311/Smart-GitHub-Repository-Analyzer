@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build
+build/
+dist/
+coverage/
+
+# env files
+.env
+.env.*
+
+# logs
+*.log
+
+# misc
+.DS_Store
+Thumbs.db
+
+# package managers
+.pnp
+.pnp.js
+
+# IDE
+.vscode/
+.idea/

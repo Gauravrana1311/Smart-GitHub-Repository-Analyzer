@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+requests
+python-dotenv
+pandas
+numpy
+sqlalchemy
+python-multipart
+aiosqlite
+httpx
